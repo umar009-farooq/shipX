@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres_db
+    restart: always
+    environment:
+      username: ${DB_USERNAME:myuser}
+      password: ${DB_PASSWORD:mypassword}
+      POSTGRES_DB: user_db  # Updated to user_db directly
+    ports:
+      - "5432:5432"         # <-- THIS LINE IS REQUIRED
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
